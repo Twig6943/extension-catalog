@@ -1,0 +1,19 @@
+id: magisk-delta
+name: Magisk Delta
+category: root
+summary: Legacy Magisk Delta builds for Waydroid Android 11
+description: Forked version of original Magisk targeting Waydroid Android 11 containers.
+homepage: https://github.com/HuskyDG/magisk-files
+tags:
+- root
+- magisk
+- android-11
+provides:
+- root
+- magisk
+- magisk-delta
+conflicts:
+- root
+- magisk
+legacy_names:
+- magisk-delta

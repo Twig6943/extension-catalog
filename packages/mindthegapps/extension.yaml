@@ -1,0 +1,18 @@
+id: mindthegapps
+name: MindTheGapps
+category: gapps
+summary: Minimal Google Apps package for Android 13
+description: A minimal and reliable Google Apps distribution providing Google Play
+  Store and Google Play Services for Waydroid Android 13 images.
+homepage: https://github.com/ayasa520/MindTheGappsBuilder
+tags:
+- google
+- play-store
+- gapps
+provides:
+- gapps
+conflicts:
+- gapps
+- microg
+legacy_names:
+- MindTheGapps

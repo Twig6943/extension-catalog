@@ -1,0 +1,2 @@
+props:
+  qemu.hw.mainkeys: '0'

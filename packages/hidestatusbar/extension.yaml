@@ -1,0 +1,17 @@
+id: hidestatusbar
+name: Hide Status Bar
+category: other
+summary: System overlay to hide the Android status bar
+description: Installs a lightweight runtime resource overlay APK to hide the Android
+  status bar in desktop and multi-window workflows.
+homepage: https://github.com/ayasa520/hide-status-bar
+tags:
+- ui
+- overlay
+- statusbar
+provides:
+- hidestatusbar
+conflicts:
+- hidestatusbar
+legacy_names:
+- hidestatusbar

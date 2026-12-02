@@ -1,0 +1,3 @@
+notices:
+  post_install: If Google Play reports an uncertified device, use GSF ID Retriever
+    in the Details tab to register your Android ID.

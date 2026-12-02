@@ -1,0 +1,18 @@
+id: microg-unofficial-installer
+name: microG Unofficial Installer
+category: microg
+summary: FOSS microG installer by ale5000 with FakeStore and F-Droid PrivExt
+description: Installs microG GmsCore, GsfProxy, FakeStore, and F-Droid Privileged
+  Extension using upstream non-interactive OSS packaging rules.
+homepage: https://github.com/micro5k/microg-unofficial-installer
+tags:
+- microg
+- foss
+- fdroid
+provides:
+- microg
+conflicts:
+- gapps
+- microg
+legacy_names:
+- microg-unofficial-installer

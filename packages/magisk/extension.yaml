@@ -1,0 +1,19 @@
+id: magisk
+name: Magisk
+category: root
+summary: The Magic Mask for Android (Waydroid system-mode builds)
+description: System-mode Magisk adapted for Waydroid, supporting superuser management,
+  Zygisk, and Magisk modules.
+homepage: https://github.com/ayasa520/Magisk
+tags:
+- root
+- magisk
+- su
+provides:
+- root
+- magisk
+conflicts:
+- root
+- magisk
+legacy_names:
+- Magisk

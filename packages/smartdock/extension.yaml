@@ -1,0 +1,18 @@
+id: smartdock
+name: SmartDock
+category: launcher
+summary: Desktop-mode Android launcher with taskbar and app menu
+description: A user-friendly desktop mode launcher offering a modern taskbar, start
+  menu, and multi-window workflow tailored for Waydroid.
+homepage: https://github.com/axel358/smartdock
+tags:
+- launcher
+- desktop
+- taskbar
+provides:
+- launcher
+- smartdock
+conflicts:
+- launcher
+legacy_names:
+- smartdock

@@ -1,0 +1,3 @@
+notices:
+  post_install: Open microG Settings inside Waydroid after restarting to review self-check
+    permissions.

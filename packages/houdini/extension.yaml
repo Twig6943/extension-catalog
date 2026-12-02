@@ -1,0 +1,57 @@
+id: houdini
+name: Houdini
+category: arm_translation
+summary: Intel's libhoudini ARM binary translation layer for x86_64
+description: Intel's proprietary binary translation library (libhoudini) enabling
+  ARM and ARM64 Android applications to run on x86_64 Waydroid instances.
+homepage: https://github.com/supremegamers/vendor_intel_proprietary_houdini
+tags:
+- arm
+- x86_64
+- intel
+- native-bridge
+provides:
+- arm_translation
+- houdini
+conflicts:
+- arm_translation
+legacy_names:
+- houdini-hpe-14
+- houdini-chromeos_octopus
+- houdini-chromeos_brya-patched
+- houdini-chromeos_brya
+- houdini-wsa11-patched
+- houdini-wsa11
+legacy_variant_map:
+  houdini-hpe-14: hpe-14
+  houdini-chromeos_octopus: chromeos-octopus
+  houdini-chromeos_brya-patched: chromeos-brya-patched
+  houdini-chromeos_brya: chromeos-brya
+  houdini-wsa11-patched: wsa11-patched
+  houdini-wsa11: wsa11
+variants:
+- id: hpe-14
+  name: HPE 14 (Google Play Games)
+  description: Pulled from Google Play Games for PC HPE image (Android 13). Time-bomb
+    check patched on newer builds.
+  recommended: true
+- id: chromeos-octopus
+  name: ChromeOS Octopus (Android 13)
+  description: Pulled from ChromeOS ARCVM image for Volteer/Octopus Chromebooks (Android
+    13).
+- id: chromeos-brya-patched
+  name: ChromeOS Brya Patched (Android 11)
+  description: Pulled from ChromeOS Brya ARCVM image with qwerty12356-wart's patch
+    (Android 11).
+- id: chromeos-brya
+  name: ChromeOS Brya (Android 11)
+  description: Pulled from ChromeOS Brya ARCVM image for Intel/AMD x86 CPUs (Android
+    11).
+- id: wsa11-patched
+  name: WSA 11 Patched (Android 11)
+  description: Pulled from Microsoft WSA 11 image with qwerty12356-wart's patch (Android
+    11).
+- id: wsa11
+  name: WSA 11 (Android 11)
+  description: Pulled from Microsoft Windows Subsystem for Android 11 image (Android
+    11).

@@ -1,0 +1,19 @@
+id: litegapps
+name: LiteGapps
+category: gapps
+summary: Lightweight Google Apps package supporting Android 11 and 13
+description: LiteGapps Lite is a compact Google Apps package designed to stay lightweight
+  across multiple architectures and Android versions.
+homepage: https://github.com/ayasa520/litegapps
+tags:
+- google
+- play-store
+- gapps
+- lite
+provides:
+- gapps
+conflicts:
+- gapps
+- microg
+legacy_names:
+- LiteGapps-Lite

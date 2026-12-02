@@ -1,0 +1,34 @@
+id: minmicrog
+name: MinMicroG
+category: microg
+summary: Modular open-source MicroG installer with multiple editions
+description: MinMicroG provides an open-source replacement for Google Play Services
+  in Standard, Minimal, and NoGoolag editions.
+homepage: https://github.com/FriendlyNeighborhoodShane/MinMicroG
+tags:
+- microg
+- foss
+- gms
+provides:
+- microg
+conflicts:
+- gapps
+- microg
+legacy_names:
+- MinMicroG-Standard
+- MinMicroG-Minimal
+- MinMicroG-NoGoolag
+legacy_variant_map:
+  MinMicroG-Standard: standard
+  MinMicroG-Minimal: minimal
+  MinMicroG-NoGoolag: nogoolag
+variants:
+- id: standard
+  name: Standard
+  description: Balanced MicroG package with core services and Aurora/Play compatibility.
+- id: minimal
+  name: Minimal
+  description: Bare-minimum MicroG installation with just the essentials.
+- id: nogoolag
+  name: NoGoolag
+  description: Privacy-focused edition omitting Google proprietary components.

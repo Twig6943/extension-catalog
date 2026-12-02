@@ -1,0 +1,31 @@
+pre_install:
+- rm_apk:
+  - com.google.android.gms
+  - com.android.vending
+- rm_data:
+  - data/com.google.android.gms
+  - data/com.android.vending
+  - system/package_cache/*/Phonesky*
+  - system/package_cache/*/GmsCore*
+  - system/package_cache/*/GoogleCalendarSyncAdapter*
+  - system/package_cache/*/GoogleServicesFramework*
+post_remove:
+- rm_apk:
+  - com.google.android.gms
+  - com.android.vending
+- rm_data:
+  - data/com.google.android.gms
+  - data/com.android.vending
+  - system/package_cache/*/Phonesky*
+  - system/package_cache/*/GmsCore*
+  - system/package_cache/*/GoogleCalendarSyncAdapter*
+  - system/package_cache/*/GoogleServicesFramework*
+pre_upgrade:
+- rm_data:
+  - system/package_cache/*/Phonesky*
+  - system/package_cache/*/GmsCore*
+  - system/package_cache/*/GoogleCalendarSyncAdapter*
+  - system/package_cache/*/GoogleServicesFramework*
+notices:
+  post_install: If Google Play reports an uncertified device, use GSF ID Retriever
+    in the Details tab to register your Android ID.

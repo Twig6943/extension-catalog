@@ -1,0 +1,72 @@
+name=Magisk
+version="v31.1"
+description="The Magic Mask for Android"
+provides=("magisk")
+conflicts=("magisk")
+source=("${name}-${version}.apk::https://github.com/ayasa520/Magisk/releases/download/${version}/${name}-${version}.apk")
+sha256sums=("9d514204826bbe3765e6dbe1e958a9db97cb5c10a439b18125e63450ddf2cc3c")
+install="${name}.install"
+
+install_magisk_entry() {
+    local apk=$1 entry=$2 target=$3
+    if ! unzip -p "$apk" "$entry" > "$target" || [[ ! -s "$target" ]]; then
+        printf 'Error: Cannot extract a non-empty %s from %s\n' "$entry" "$apk" >&2
+        return 1
+    fi
+    chmod 0755 -- "$target"
+}
+
+package() {
+    local magisk_dir="$pkgdir/system/etc/init/magisk"
+    local apk="$magisk_dir/magisk.apk"
+    local abi abi32= binary asset option
+
+    case "$CARCH" in
+        x86) abi=x86 ;;
+        x86_64) abi=x86_64; abi32=x86 ;;
+        arm) abi=armeabi-v7a ;;
+        arm64) abi=arm64-v8a; abi32=armeabi-v7a ;;
+        *)
+            printf 'Error: Unsupported Magisk architecture: %s\n' "$CARCH" >&2
+            return 1
+            ;;
+    esac
+
+    install -d -m 0755 -- "$magisk_dir" "$pkgdir/sbin"
+    install -m 0644 -- "$startdir/${name}-${version}.apk" "$apk"
+
+    # Validate the APK that will be staged before Helper runs any install hooks.
+    # The upstream 31.1 APK has the same version code, so also check for the
+    # Direct System Install commands that Waydroid's init actions will invoke.
+    install_magisk_entry "$apk" assets/util_functions.sh "$magisk_dir/util_functions.sh"
+    if ! grep -Fxq 'MAGISK_VER_CODE=31100' "$magisk_dir/util_functions.sh"; then
+        printf 'Error: Expected Magisk version code 31100 (31.1)\n' >&2
+        return 1
+    fi
+    for binary in busybox magisk magiskboot magiskinit magiskpolicy bootctl init-ld; do
+        install_magisk_entry "$apk" "lib/$abi/lib$binary.so" "$magisk_dir/$binary"
+    done
+    for option in --setup-sbin --auto-selinux; do
+        if ! LC_ALL=C grep -aqF -- "$option" "$magisk_dir/magisk"; then
+            printf 'Error: The %s binary lacks %s. Use a Direct System Install APK.\n' "$abi" "$option" >&2
+            return 1
+        fi
+    done
+
+    # Magisk loads this companion binary for 32-bit processes on 64-bit images.
+    if [[ -n "$abi32" ]] && unzip -Z1 "$apk" "lib/$abi32/libmagisk.so" >/dev/null 2>&1; then
+        install_magisk_entry "$apk" "lib/$abi32/libmagisk.so" "$magisk_dir/magisk32"
+    fi
+
+    # Magisk 31.1 ships the full manager and handles ChromeOS signing in
+    # magiskboot. Stage the scripts and config used by the new system install.
+    for asset in addon.d.sh boot_patch.sh app_functions.sh; do
+        install_magisk_entry "$apk" "assets/$asset" "$magisk_dir/$asset"
+    done
+    printf 'SYSTEMMODE=true\nRECOVERYMODE=false\n' > "$magisk_dir/config"
+    chmod 0644 -- "$magisk_dir/config"
+
+    install -m 0755 -- "$startdir/install-manager.sh" "$magisk_dir/install-manager.sh"
+    install -m 0644 -- "$startdir/bootanim.rc" "$pkgdir/system/etc/init/bootanim.rc"
+    chown -R 2000:0 -- "$magisk_dir"
+}

@@ -1,0 +1,19 @@
+id: opengapps
+name: Open GApps
+category: gapps
+summary: Classic Open GApps Pico package for Android 11
+description: The Open GApps Project builds minimal Pico Google Apps packages for Android
+  11 images.
+homepage: https://opengapps.org/
+tags:
+- google
+- play-store
+- gapps
+- android-11
+provides:
+- gapps
+conflicts:
+- gapps
+- microg
+legacy_names:
+- opengapps

@@ -1,0 +1,20 @@
+id: kitsune
+name: Kitsune Mask
+category: root
+summary: Fork of KitsuneMagisk patched for Waydroid
+description: A Waydroid-patched fork of KitsuneMagisk providing root access and enhanced
+  hiding features.
+homepage: https://github.com/ayasa520/KitsuneMagisk
+tags:
+- root
+- magisk
+- kitsune
+provides:
+- root
+- magisk
+- kitsune
+conflicts:
+- root
+- magisk
+legacy_names:
+- Kitsune

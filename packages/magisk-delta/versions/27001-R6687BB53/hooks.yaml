@@ -1,0 +1,53 @@
+pre_install:
+- rm_apk:
+  - io.github.huskydg.magisk
+- rm_overlay_rw:
+  - system/system/etc/init/bootanim.rc
+  - system/system/etc/init/bootanim.rc.gz
+  - system/system/etc/init/magisk
+  - system/system/addon.d/99-magisk.sh
+  - vendor/etc/selinux/precompiled_sepolicy
+  - system/root/.magisk
+  - system/sbin/.magisk
+- rm_data:
+  - adb/magisk
+  - adb/magisk.db
+  - data/io.github.huskydg.magisk
+post_install:
+- &id001
+  cp_to_data:
+    src: $pkgdir/system/etc/init/magisk
+    dest: adb/
+post_remove:
+- rm_overlay_rw:
+  - system/system/etc/init/bootanim.rc
+  - system/system/etc/init/bootanim.rc.gz
+  - system/system/etc/init/magisk
+  - system/system/addon.d/99-magisk.sh
+  - vendor/etc/selinux/precompiled_sepolicy
+  - system/root/.magisk
+  - system/sbin/.magisk
+- rm_data:
+  - adb/magisk
+  - adb/magisk.db
+  - data/io.github.huskydg.magisk
+- rm_apk:
+  - io.github.huskydg.magisk
+pre_upgrade:
+- rm_overlay_rw:
+  - system/system/etc/init/bootanim.rc
+  - system/system/etc/init/bootanim.rc.gz
+  - system/system/etc/init/magisk
+  - system/system/addon.d/99-magisk.sh
+  - vendor/etc/selinux/precompiled_sepolicy
+  - system/root/.magisk
+  - system/sbin/.magisk
+post_upgrade:
+- rm_data:
+  - adb/magisk
+- *id001
+notices:
+  post_install: Open the root manager app inside Waydroid after restarting to complete
+    initial setup.
+  post_upgrade: Root binaries have been updated while preserving your existing database
+    and modules.

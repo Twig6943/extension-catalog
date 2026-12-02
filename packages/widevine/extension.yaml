@@ -1,0 +1,18 @@
+id: widevine
+name: Widevine DRM
+category: drm
+summary: Prebuilt Widevine L3 DRM extracted from ChromeOS recovery images
+description: Enables Widevine L3 DRM playback in streaming apps on x86_64 Waydroid
+  instances.
+homepage: https://github.com/supremegamers/vendor_google_proprietary_widevine-prebuilt
+tags:
+- drm
+- widevine
+- media
+provides:
+- drm
+- widevine
+conflicts:
+- widevine
+legacy_names:
+- widevine

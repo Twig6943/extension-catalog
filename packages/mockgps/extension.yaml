@@ -1,0 +1,16 @@
+id: mockgps
+name: MockGPS
+category: other
+summary: Fake GPS HAL provider for Android 13 Waydroid
+description: Adds mock GPS location support to Waydroid Android 13 containers.
+homepage: https://github.com/ayasa520/waydroid_stuff
+tags:
+- gps
+- location
+provides:
+- gps
+- mockgps
+conflicts:
+- gps
+legacy_names:
+- MockGPS

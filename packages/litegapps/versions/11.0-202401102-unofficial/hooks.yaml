@@ -1,0 +1,17 @@
+pre_install:
+- rm_apk:
+  - com.google.android.gms
+  - com.android.vending
+- rm_data:
+  - data/com.google.android.gms
+  - data/com.android.vending
+post_remove:
+- rm_apk:
+  - com.google.android.gms
+  - com.android.vending
+- rm_data:
+  - data/com.google.android.gms
+  - data/com.android.vending
+notices:
+  post_install: If Google Play reports an uncertified device, use GSF ID Retriever
+    in the Details tab to register your Android ID.

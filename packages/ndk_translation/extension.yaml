@@ -1,0 +1,38 @@
+id: ndk_translation
+name: NDK Translation
+category: arm_translation
+summary: Google's libndk_translation ARM translation layer for x86_64
+description: Google's ARM binary translation library (libndk_translation) pulled from
+  ChromeOS firmware, widely recommended for AMD and Intel x86_64 CPUs.
+homepage: https://github.com/supremegamers/vendor_google_proprietary_ndk_translation-prebuilt
+tags:
+- arm
+- x86_64
+- amd
+- google
+- native-bridge
+provides:
+- arm_translation
+- ndk_translation
+conflicts:
+- arm_translation
+legacy_names:
+- ndk_translation-chromeos_zork
+- ndk_translation-chromeos_guybrush-patched
+- ndk_translation-chromeos_guybrush
+legacy_variant_map:
+  ndk_translation-chromeos_zork: chromeos-zork
+  ndk_translation-chromeos_guybrush-patched: chromeos-guybrush-patched
+  ndk_translation-chromeos_guybrush: chromeos-guybrush
+variants:
+- id: chromeos-zork
+  name: ChromeOS Zork (Android 13)
+  description: Pulled from ChromeOS Zork firmware for Android 13 x86_64 instances.
+  recommended: true
+- id: chromeos-guybrush-patched
+  name: ChromeOS Guybrush Patched (Android 11)
+  description: Pulled from ChromeOS Guybrush firmware with qwerty12356-wart's patch
+    (Android 11).
+- id: chromeos-guybrush
+  name: ChromeOS Guybrush (Android 11)
+  description: Pulled from ChromeOS Guybrush firmware for Android 11 x86_64 instances.

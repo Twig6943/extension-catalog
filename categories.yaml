@@ -1,0 +1,37 @@
+schema_version: 2
+categories:
+  - id: arm_translation
+    name: Arm Translation
+    description: Proprietary translation layers to run ARM applications on x86 systems
+    icon: application-x-executable-symbolic
+    order: 10
+  - id: gapps
+    name: GApps
+    description: Google Apps packages providing Play Store and essential Google services
+    icon: applications-internet-symbolic
+    order: 20
+  - id: microg
+    name: MicroG
+    description: Free and open-source re-implementation of Google Play Services
+    icon: security-high-symbolic
+    order: 30
+  - id: root
+    name: Root Manager
+    description: Root managers enabling superuser permissions and system modules on Android
+    icon: system-lock-screen-symbolic
+    order: 40
+  - id: launcher
+    name: Launchers
+    description: Alternative Android home screens and desktop-mode launchers
+    icon: view-app-grid-symbolic
+    order: 50
+  - id: drm
+    name: DRM
+    description: Digital Rights Management modules for protected media playback
+    icon: media-playback-start-symbolic
+    order: 60
+  - id: other
+    name: Other
+    description: Miscellaneous system tweaks and utilities
+    icon: applications-utilities-symbolic
+    order: 90
